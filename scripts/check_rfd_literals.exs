@@ -129,7 +129,7 @@ defmodule Literals do
             {before, now} =
               if RfdText.rfd?(path) do
                 prev = RfdText.get(repo, mb, old)
-                {prev["found"] && prev["raw"], RfdText.get(repo, nil, path)["raw"]}
+                {(prev["found"] && prev["raw"]) || nil, RfdText.get(repo, nil, path)["raw"]}
               else
                 {with({:ok, t} <- git(repo, ["show", "#{mb}:#{old}"]), do: t, else: (_ -> nil)),
                  File.read!(Path.join(repo, path))}

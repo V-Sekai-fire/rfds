@@ -214,7 +214,7 @@
  Text:RFD1000  1 LINE
  Text:Written
 
-2026-08-25T00:00:43Z (RFD66606-1000) 'Retraction, 2026-11-29: the sentence above that kept site 5 for site 2's overflow is retracted, not deleted. Site 5 opened on 2026-11-29 at arc 66606.1.5 for the repository `V-Sekai-fire/hidama-fdb`, which allocates 5NNN serials and keeps its register in that repository's `docs/rfd/SERIALS.md`, the way site 3 keeps its register with the manuals. It is the first site named for a repository rather than an organization; its digit is still unique, so the identity mapping from serial to arc holds. When site 2 fills up, site 6 opens at arc 66606.1.6 under this rule.
+2026-08-25T00:00:43Z (RFD66606-1000) 'Retraction, 2026-11-29: the sentence above that kept site 5 for site 2's overflow is retracted, not deleted. Site 5 opened on 2026-11-29 at arc 66606.1.5 for the `hidama-fdb` repository, which allocates 5NNN serials and keeps its register in that repository's `docs/rfd/SERIALS.md`, the way site 3 keeps its register with the manuals. It is the first site named for a repository rather than an organization. Its digit is still unique, so the identity mapping from serial to arc holds. When site 2 fills up, site 6 opens at arc 66606.1.6 under this rule.
  # tags: rfd:details
  Text:RFD1000  1 LINE
  Text:Written

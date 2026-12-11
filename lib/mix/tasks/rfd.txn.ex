@@ -15,7 +15,9 @@ defmodule Mix.Tasks.Rfd.Txn do
   `&{...}` references kept as written, dated by the day its serial was
   registered (the `(RFD66606-NNNN)` entries of JOURNAL). It fails
   unless the journal reads back to the doc the source loads, with and
-  without references expanded, and is already in its written form.
+  without references expanded, once that doc's Markdown is in its
+  written form (`RFD.Txn.written/1`: a hard-wrapped paragraph is one
+  line), and is already in its written form.
   """
   use Mix.Task
 
@@ -73,10 +75,17 @@ defmodule Mix.Tasks.Rfd.Txn do
     text = RFD.Txn.write(raw, day: day, site: site, madr: madr?)
 
     cond do
-      RFD.Txn.parse!(text) != loaded -> "does not read back to the doc its source loads"
-      RFD.Txn.parse_raw!(text) != raw -> "loses a reference as written"
-      RFD.Txn.canonical(text) != text -> "is not in its written form"
-      true -> write_journal(path, text)
+      RFD.Txn.parse!(text) != RFD.Txn.written(loaded) ->
+        "does not read back to the doc its source loads"
+
+      RFD.Txn.parse_raw!(text) != RFD.Txn.written(raw) ->
+        "loses a reference as written"
+
+      RFD.Txn.canonical(text) != text ->
+        "is not in its written form"
+
+      true ->
+        write_journal(path, text)
     end
   end
 

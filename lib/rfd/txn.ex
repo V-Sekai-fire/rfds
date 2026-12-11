@@ -207,6 +207,37 @@ defmodule RFD.Txn do
     end
   end
 
+  @doc "The doc with each Markdown value as `write/2` stores it: one line per block."
+  def written(%RFD.Doc{} = d) do
+    d =
+      Enum.reduce(
+        (@text -- [:front_matter]) ++ @spine,
+        d,
+        &Map.update!(&2, &1, fn v -> md(v) end)
+      )
+
+    pairs = fn ps -> Enum.map(ps, fn {h, b} -> {h, md(b)} end) end
+    %{d | sections: pairs.(d.sections), details: pairs.(d.details), rebac: written_rebac(d.rebac)}
+  end
+
+  defp written_rebac(nil), do: nil
+
+  defp written_rebac(r) do
+    %{
+      r
+      | verbs: Enum.map(r.verbs, &%{&1 | meaning: md(&1.meaning)}),
+        tuples: Enum.map(r.tuples, &%{&1 | reason: md(&1.reason)})
+    }
+  end
+
+  defp md(s) when is_binary(s) do
+    if String.ends_with?(s, "\n"),
+      do: RFD.Txn.Blocks.join(blocks(String.replace_suffix(s, "\n", ""))) <> "\n",
+      else: RFD.Txn.Blocks.join(blocks(s))
+  end
+
+  defp md(v), do: v
+
   @doc "The journal in its written form: what `write/2` gives for the doc it holds."
   def canonical(text) do
     d = parse_raw!(text)

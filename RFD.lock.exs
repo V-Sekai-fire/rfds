@@ -1,10 +1,5 @@
 # Written by `mix rfd.refs.update`; RFD prose resolves &{...} against it.
 %{
-  manifest: %{
-    commit: "b13f17244a8558fc594475af8618ea07ef3086a3",
-    repo: "chibifire-smoke-water/contract-manifest-smoke-water"
-  },
-  files: %{{"datasource-store", "fly/backup-fresh.sh"} => %{contains: []}},
   repos: %{
     "entities-godot-sandbox" => %{state: :planned, side: "4-entities"},
     "interactor-av1mkv" => %{
@@ -21,7 +16,7 @@
       path: "4-entities/godot-sandbox-gdscript-compiler",
       revision: "main",
       url: "https://github.com/V-Sekai-fire/entities-godot-sandbox-gdscript-compiler",
-      tip: "fdbef5d010acccfaa4e9b88cab531105edaf5b7d"
+      tip: "cfe8103e8faa4ff74e3be7fee26e61d7068e57c4"
     },
     "interactor-voice" => %{
       default: "main",
@@ -29,7 +24,7 @@
       path: "3-interactor/voice",
       revision: "main",
       url: "https://github.com/V-Sekai-fire/interactor-voice",
-      tip: "c7776471fbda663a2337c84ad0b31bc151c39052"
+      tip: "35420490ead02e8a0e753a93cd31eca33e0deec9"
     },
     "ggml" => %{
       default: "main",
@@ -69,7 +64,7 @@
       path: "7-service/godot-build",
       revision: "main",
       url: "https://github.com/V-Sekai-fire/service-godot-build",
-      tip: "aa99c040350a4437b9b1dc8244dd36c91fc58121"
+      tip: "8be0e423dfe6b9416ac40fcf9ea3ea3715b34ef0"
     },
     "interactor-usd-guest" => %{
       default: "main",
@@ -85,7 +80,7 @@
       path: "6-datasource/foundationdb",
       revision: "main",
       url: "https://github.com/V-Sekai-fire/datasource-foundationdb",
-      tip: "865819b2941b750a486858d8a566b19a8df981cb"
+      tip: "f57b9095bdbdb6785fbc974f42fd62e2d7b767f3"
     },
     "character-marocchino" => %{
       default: "main",
@@ -125,7 +120,7 @@
       path: "2-contract/manuals-weftspun",
       revision: "main",
       url: "https://github.com/V-Sekai-fire/manuals-weftspun",
-      tip: "9b6580b5d2bd61c6c327a56db4bd77727d58181f"
+      tip: "62eb8749fee705f329fde8599f6ad9f8b4be63d5"
     },
     "contract-ggml-rd" => %{
       default: "main",
@@ -133,7 +128,7 @@
       path: "2-contract/ggml-rd",
       revision: "main",
       url: "https://github.com/V-Sekai-fire/contract-ggml-rd",
-      tip: "94b6be4d3dabf50fcde08315b90033c65e054d8f"
+      tip: "c40199b85b55f8e2e1c8154fdaae585ac27cc1a7"
     },
     "contract-guest-common" => %{
       default: "main",
@@ -173,7 +168,7 @@
       path: "1-transport/meshing-pen",
       revision: "main",
       url: "https://github.com/V-Sekai-fire/transport-meshing-pen",
-      tip: "d555e9a17ebbd5bc695f1329653a988a656f4d7e"
+      tip: "6497efaf48b953d4d86bd865dd990f8ad986741f"
     },
     "transport-central-launcher" => %{
       default: "main",
@@ -205,7 +200,7 @@
       path: "4-entities/godot-cineform",
       revision: "dev/cineform",
       url: "https://github.com/V-Sekai-fire/entities-godot",
-      tip: "0bac82758eadc9fc00b2c80753f0dce3304d50bc"
+      tip: "ebdefc4982074a10d68455d9173f84a988240fa9"
     },
     "godot_openvr" => %{
       default: "main",
@@ -229,7 +224,7 @@
       path: "2-contract/zone-backend",
       revision: "main",
       url: "https://github.com/V-Sekai-fire/contract-zone-backend",
-      tip: "cda66e317c527239315169c1dd08ca3ecb47991b"
+      tip: "f3c1e2f3adfe26d718d7d729f1b36028bed7ce58"
     },
     "interactor-drape" => %{
       default: "main",
@@ -237,7 +232,7 @@
       path: "3-interactor/drape",
       revision: "main",
       url: "https://github.com/V-Sekai-fire/interactor-drape",
-      tip: "923c9b0d77e438f556f8865143bd5f9e6a63b8f6"
+      tip: "8f0a1bba7eca3340bfebeb98a68bdc65e7601655"
     },
     "interactor-curvenet" => %{
       default: "main",
@@ -245,7 +240,7 @@
       path: "3-interactor/curvenet",
       revision: "main",
       url: "https://github.com/V-Sekai-fire/interactor-curvenet",
-      tip: "c4e73831ab5718f3baf730da2e77d51ff9d02b03"
+      tip: "d42b5fc8ddd089f92201c142b3fa1ef140398913"
     },
     "service-bao-sqlite-fdb" => %{
       default: "main",
@@ -253,7 +248,7 @@
       path: "7-service/bao-sqlite-fdb",
       revision: "main",
       url: "https://github.com/V-Sekai-fire/service-bao-sqlite-fdb",
-      tip: "870e48cc6a982fcc9bce3013ad2f10860d7b56bd"
+      tip: "e560f660a3a3bae35b4fdf093db3e5a5c8d4a995"
     },
     "transport-cineform-tui" => %{
       default: "main",
@@ -285,7 +280,7 @@
       path: "2-contract/guest-runtime",
       revision: "main",
       url: "https://github.com/V-Sekai-fire/contract-guest-runtime",
-      tip: "1d8341825ac6fcfa8b8b2a11ae908e5d6aa71b33"
+      tip: "e093f7d2f7fe9c49899195810a765fc29f2f2c82"
     },
     "interactor-motion-guest" => %{
       default: "main",
@@ -293,7 +288,7 @@
       path: "3-interactor/motion-guest",
       revision: "main",
       url: "https://github.com/V-Sekai-fire/interactor-motion-guest",
-      tip: "23ccd1829b4b4daf83e73e3926a4eab4afd36378"
+      tip: "f8380050cbd2a0c79415105a1fb990782fe51db0"
     },
     "interactor-mujoco-sandbox-demo" => %{
       default: "main",
@@ -301,7 +296,7 @@
       path: "3-interactor/mujoco-sandbox-demo",
       revision: "main",
       url: "https://github.com/V-Sekai-fire/interactor-mujoco-sandbox-demo",
-      tip: "f93828bc3a2730ccc34e49c18ae0b73479ae34f0"
+      tip: "6fec7717bc103fee373a48b0269123d1dedd1c96"
     },
     "contract-sinew-align" => %{
       default: "main",
@@ -317,7 +312,7 @@
       path: "3-interactor/lasso",
       revision: "main",
       url: "https://github.com/V-Sekai-fire/interactor-lasso",
-      tip: "2610aac5e0393c88c706ebff43c5f7f158a4ed6a"
+      tip: "71d9563eecfc72916e55a618ccc09f179d6c67b5"
     },
     "interactor-cineform" => %{
       default: "main",
@@ -342,7 +337,7 @@
       path: "3-interactor/fabric-zone",
       revision: "main",
       url: "https://github.com/V-Sekai-fire/interactor-fabric-zone",
-      tip: "e7a446455020684440a00aee9eed211bcf99b243"
+      tip: "1b2ef481dd2353092ffb6bf5b2bd8139dcf74eb7"
     },
     "service-zone" => %{
       default: "main",
@@ -358,7 +353,7 @@
       path: "7-service/openbao",
       revision: "main",
       url: "https://github.com/V-Sekai-fire/service-openbao",
-      tip: "a80cb3d81cf7352fd42adf74ebd4d99ce8e6ea00"
+      tip: "b462242241e436cf2c5b54d5a6df1c24ea36cb94"
     },
     "datasource-store" => %{
       default: "main",
@@ -366,7 +361,12 @@
       path: "6-datasource/store",
       revision: "main",
       url: "https://github.com/V-Sekai-fire/datasource-store",
-      tip: "0439036a36f9e66f727a045abcb70c69e722921f"
+      tip: "8fef90d54d7e204982241e8d874457abc870f99b"
     }
-  }
+  },
+  manifest: %{
+    repo: "chibifire-smoke-water/contract-manifest-smoke-water",
+    commit: "b13f17244a8558fc594475af8618ea07ef3086a3"
+  },
+  files: %{}
 }

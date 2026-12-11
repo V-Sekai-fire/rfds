@@ -92,6 +92,28 @@ defmodule RFD.TxnTest do
     end
   end
 
+  test "a hard-wrapped doc reads back as its written form, and a changed word does not" do
+    d = RFD.Txn.parse!(File.read!(hd(Path.wildcard("rfd/2503-*.txn"))))
+
+    wrapped = %{
+      d
+      | hook: String.replace(d.hook, " by the engine, ", " by the engine,\n", global: false)
+    }
+
+    assert wrapped != d
+    assert RFD.Txn.written(wrapped) == d
+    assert RFD.Txn.parse!(RFD.Txn.write(wrapped, day: "2026-01-01", site: "VSekaiFabric")) == d
+    changed = %{wrapped | hook: String.replace(wrapped.hook, "engine", "renderer")}
+    assert RFD.Txn.written(changed) != d
+  end
+
+  test "every RFD journal's doc is already in its written form" do
+    for path <- RFD.Source.all(), not RFD.Source.register?(path) do
+      d = RFD.Txn.parse_raw!(File.read!(path))
+      assert RFD.Txn.written(d) == d, path
+    end
+  end
+
   test "a property tackler does not keep is refused" do
     text = """
     2026-01-01T00:00:00Z (RFD66606-2999) 'a title

@@ -129,7 +129,7 @@
  Text:RFD2312  1 LINE
  Text:Written
 
-2026-10-12T00:00:26Z (RFD66606-2312) '- Python's PEP 440 rejects the Go form, and PyPI refuses a local `+hash` label. A Python package from the same commit is `0.0.0aYYYYMMDDhhmmss`, the alpha form Pulumi gives its Python SDK builds (Python `3.31.0a1605189729` for Go `3.31.0-alpha.1605189729+42435656`); the hash is dropped. Docker's tag grammar admits the form; no Docker daemon ran in the measurement.
+2026-10-12T00:00:26Z (RFD66606-2312) '- Python's PEP 440 rejects the Go form, and PyPI refuses a local `+hash` label. A Python package from the same commit is `0.0.0aYYYYMMDDhhmmss`, the alpha form Pulumi gives its Python SDK builds (Python `3.31.0a1605189729` for Go `3.31.0-alpha.1605189729+42435656`). The hash is dropped. Docker's tag grammar admits the form; no Docker daemon ran in the measurement.
  # tags: rfd:details
  Text:RFD2312  1 LINE
  Text:Written

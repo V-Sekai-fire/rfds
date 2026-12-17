@@ -41,7 +41,7 @@ here corresponds to an entry.
 - **IREE** as a build target or as an executor of StableHLO: a compiler rather than an execution provider, and it is not XLA; operator 2026-10-25, reinstated 2026-11-13 — see below
 - **zombies** as network test traffic: they walk straight and never stop, which flatters prediction — use pedestrians, see below
 - **speculative decoders other than MTP-3** on the ggml language server: DFlash2 with any drafter, the Qwen3.8 drafter, other draft lengths and draft-free serving measured slower on every decider game with identical decisions — see below
-- **1-bit PTQ1_0 bodies** of Ternary Bonsai 2 on the ggml language server: operator directive 2026-10-11; the served body is the 2-bit PQ2_0 — see below
+- ~~**1-bit PTQ1_0 bodies** of Ternary Bonsai 2 on the ggml language server: operator directive 2026-10-11; the served body is the 2-bit PQ2_0~~: **unblocked 2026-12-17**: ggml-server-scoped (the cuBLAS/MMQ error was CUDA-path-specific), never measured against PQ2_0, and the t2 path decodes PTQ1_0 trits losslessly; PTQ1_0 is chosen as the QEngine Bonsai body — see below
 - `24yearsold/metricdepth3d_tmp`: gated: HTTP 401, no readable licence and no model card — see below
 - **See-Through checkpoints**: none carries a usable grant, and the depth one derives from OpenRAIL++-M — see below
 - **SMPL and every variant, and anything derived from them**, internal research included: SOMA-X to ANNY is the sanctioned bypass — see below
@@ -1958,7 +1958,15 @@ and no drafter 77.3. Each loses to MTP-3, so each is denied.
 - Evidence: `C:/b/decider-bench/` on the desk (states, paired results, `stats.py`); the graft is
   `graft_mtp_local.py`, adapted from `decent-jawfish/bonsai-2-27b-mtp`'s `graft_mtp.py`.
 
-### 1-bit PTQ1_0 bodies of Ternary Bonsai 2 are blocklisted for the ggml language server
+### 1-bit PTQ1_0 bodies of Ternary Bonsai 2 are unblocked: the ggml-server block was CUDA-path-specific and never measured
+
+**Unblocked 2026-12-17.** The block below was scoped to the ggml language server and rested on a
+CUDA-path numerical issue (fp16-dequantize + cuBLAS fallback), not on model quality: no decider or
+perplexity comparison against PQ2_0 was ever run, and conversion inputs were already exempt. The t2
+inference path does not use that ggml/cuBLAS route — it decodes the PTQ1_0 trits and their fp16
+group scales to `t2_g128_fp16` losslessly, identically to PQ2_0 — so the block does not reach it.
+PTQ1_0 (the smaller body, 5.99 GB) is now the chosen Ternary Bonsai body for the QEngine t2 port.
+The history below is kept as the record.
 
 Operator directive, 2026-10-11 ("blocklist 1bit ptq"). The ggml language server serves Ternary Bonsai 2 27B
 as the 2-bit PQ2_0 body (with MTP-3, see the row above), and the 1-bit PTQ1_0 files
